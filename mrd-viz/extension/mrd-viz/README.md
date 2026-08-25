@@ -13,7 +13,7 @@ A Visual Studio Code extension for inspecting [MRD](https://github.com/ismrmrd/m
 
 The intended install path is a packaged VSIX from a GitHub Release. The extension now bundles its own backend, so there is no Python/PyPI setup step for the default flow:
 
-1. Open the stable release page: https://github.com/ismrmrd/mrd/releases/tag/mrd-viz-v0.1.0
+1. Open the stable release page: https://github.com/ShiyunXu/mrd/releases/tag/mrd-viz-v0.1.0
 2. Download the latest `mrd-viz-*.vsix` from the MRD Viz GitHub Release assets.
 3. Install it with `code --install-extension mrd-viz-*.vsix`.
 3. Open a local `.mrd` file (or run `MRD Viz: Open File`) to view it in a regular VS Code window.
