@@ -53,7 +53,6 @@ suite('MRD Viz Extension', () => {
 		assert.ok(commands.includes('mrd-viz.openFile'));
 		assert.ok(commands.includes('mrd-viz.setUpBackend'));
 		assert.ok(commands.includes('mrd-viz.selectInterpreter'));
-		assert.ok(commands.includes('mrd-viz.compareFiles'));
 	});
 
 	test('routes command opens through the custom editor view type', () => {

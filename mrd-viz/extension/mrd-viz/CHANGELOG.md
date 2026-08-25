@@ -6,6 +6,6 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
-- Added researcher-facing quick-start guidance for VSIX installation and backend setup.
+- Added researcher-facing quick-start guidance for the bundled-backend VSIX install flow.
 - Documented the D1 + release roadmap and the broader functionality sequence for future milestones.
-- Added an initial D3 comparison scaffold command that lets users select multiple `.mrd` files and open a placeholder compare view.
+- Added a bundled-backend build step so the extension can ship with its own MRD Viz runtime.

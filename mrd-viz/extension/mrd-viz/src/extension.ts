@@ -2,7 +2,6 @@ import * as path from 'node:path';
 import * as vscode from 'vscode';
 
 import { invalidateBackendCache } from './backendResolver';
-import { getD3ScaffoldHtml } from './d3Scaffold';
 import { MrdEditorProvider, MRD_VIEW_TYPE } from './mrdEditorProvider';
 
 export function activate(context: vscode.ExtensionContext) {
@@ -42,23 +41,7 @@ export function activate(context: vscode.ExtensionContext) {
 		}
 	});
 
-	const compareFilesDisposable = vscode.commands.registerCommand('mrd-viz.compareFiles', async (resource?: vscode.Uri, selectedResources?: vscode.Uri[]) => {
-		const targetUris = await resolveCompareTargetUris(resource, selectedResources);
-		if (targetUris.length === 0) {
-			void vscode.window.showInformationMessage('Select one or more .mrd files to start the D3 comparison scaffold.');
-			return;
-		}
-
-		const panel = vscode.window.createWebviewPanel(
-			'mrd-viz.compareScaffold',
-			'MRD Viz Compare (D3 scaffolding)',
-			{ viewColumn: vscode.ViewColumn.Active, preserveFocus: false },
-			{ enableScripts: true },
-		);
-		panel.webview.html = getD3ScaffoldHtml(panel.webview, targetUris);
-	});
-
-	context.subscriptions.push(openFileDisposable, compareFilesDisposable);
+	context.subscriptions.push(openFileDisposable);
 }
 
 export function deactivate() {}
@@ -110,34 +93,6 @@ async function pickTargetUri(resource?: vscode.Uri, selectedResources?: vscode.U
 	});
 
 	return selectedFiles?.[0];
-}
-
-async function resolveCompareTargetUris(resource?: vscode.Uri, selectedResources?: vscode.Uri[]): Promise<vscode.Uri[]> {
-	if (resource?.scheme === 'file' && isMrdFile(resource.fsPath)) {
-		return [resource];
-	}
-
-	const selectedMrdFiles = selectedResources?.filter(item => item.scheme === 'file' && isMrdFile(item.fsPath)) ?? [];
-	if (selectedMrdFiles.length > 0) {
-		return selectedMrdFiles;
-	}
-
-	const activeUri = vscode.window.activeTextEditor?.document.uri;
-	if (activeUri?.scheme === 'file' && isMrdFile(activeUri.fsPath)) {
-		return [activeUri];
-	}
-
-	const pickedFiles = await vscode.window.showOpenDialog({
-		canSelectFiles: true,
-		canSelectFolders: false,
-		canSelectMany: true,
-		filters: {
-			'MRD files': ['mrd'],
-		},
-		openLabel: 'Compare MRD Files',
-	});
-
-	return pickedFiles?.filter(item => item.scheme === 'file' && isMrdFile(item.fsPath)) ?? [];
 }
 
 async function setUpBackend(): Promise<void> {

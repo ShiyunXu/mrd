@@ -2,7 +2,7 @@
   "name": "mrd-viz",
   "displayName": "MRD Viz",
   "description": "MRD file viewer for VS Code",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "publisher": "ismrmrd",
   "license": "MIT",
   "repository": {
@@ -32,11 +32,6 @@
       {
         "command": "mrd-viz.selectInterpreter",
         "title": "Select Python Interpreter",
-        "category": "MRD Viz"
-      },
-      {
-        "command": "mrd-viz.compareFiles",
-        "title": "Compare Files (D3 scaffolding)",
         "category": "MRD Viz"
       }
     ],
@@ -80,17 +75,13 @@
           "command": "mrd-viz.openFile",
           "when": "resourceExtname == .mrd",
           "group": "navigation"
-        },
-        {
-          "command": "mrd-viz.compareFiles",
-          "when": "resourceExtname == .mrd",
-          "group": "navigation"
         }
       ]
     }
   },
   "scripts": {
-    "vscode:prepublish": "npm run compile",
+    "build:backend": "python3 ../../backend/packaging/build_backend.py",
+    "vscode:prepublish": "npm run build:backend && npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
     "pretest": "npm run compile && npm run lint",

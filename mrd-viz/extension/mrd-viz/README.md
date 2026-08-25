@@ -11,16 +11,16 @@ A Visual Studio Code extension for inspecting [MRD](https://github.com/ismrmrd/m
 
 ## Quick start for researchers
 
-The first researcher-friendly path is a packaged VSIX from a GitHub Release:
+The intended install path is a packaged VSIX from a GitHub Release. The extension now bundles its own backend, so there is no Python/PyPI setup step for the default flow:
 
-1. Download the latest `mrd-viz-*.vsix` from the MRD Viz GitHub Release assets.
-2. Install it with `code --install-extension mrd-viz-*.vsix`.
-3. Create or point MRD Viz at a Python 3.12 environment that has the `mrd_viz` backend installed.
-4. Open a local `.mrd` file (or run `MRD Viz: Open File`) to view it in a regular VS Code window.
+1. Open the stable release page: https://github.com/ismrmrd/mrd/releases/tag/mrd-viz-v0.1.0
+2. Download the latest `mrd-viz-*.vsix` from the MRD Viz GitHub Release assets.
+3. Install it with `code --install-extension mrd-viz-*.vsix`.
+3. Open a local `.mrd` file (or run `MRD Viz: Open File`) to view it in a regular VS Code window.
 
-For the backend setup, the extension looks for the interpreter configured in `mrdViz.pythonPath`; a local development checkout can also auto-detect `mrd-viz/backend/.venv`.
+If you are working from a local checkout, the extension can still fall back to `mrdViz.pythonPath`, a managed virtual environment, or a development `.venv` when a bundled backend is not present.
 
-See [mrd-viz/docs/RESEARCHER_ONBOARDING_AND_ROADMAP.md](../../docs/RESEARCHER_ONBOARDING_AND_ROADMAP.md) for the phased D1/release roadmap and the broader functionality plan.
+See [mrd-viz/docs/RESEARCHER_ONBOARDING_AND_ROADMAP.md](../../docs/RESEARCHER_ONBOARDING_AND_ROADMAP.md) for the phased roadmap and the broader functionality plan.
 
 ## Requirements
 
@@ -49,6 +49,6 @@ This extension contributes the following settings:
 
 ## Release Notes
 
-### 0.0.1
+### 0.1.0
 
-Initial preview: custom editor, thumbnail mosaic, on-demand full-resolution images, and metadata panels.
+Bundled-backend release: install the VSIX from a GitHub Release and open `.mrd` files without installing Python or the backend separately. Includes the custom editor, thumbnail mosaic, on-demand full-resolution images, and metadata panels.
